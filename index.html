@@ -1,112 +1,143 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دعوة زفاف محمد وعلاء</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<title>Mohamed & Alaa | Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#f8f5ed;color:#65543b;
- font-family:'Amiri',serif;text-align:center;
-}
-.page{
- min-height:100vh;padding:35px 20px;
- display:flex;align-items:center;justify-content:center;
-}
-.card{
- width:100%;max-width:480px;border:1px solid #c7aa72;
- padding:35px 22px;background:#fffdf8;
- box-shadow:0 8px 35px #b69a6520;
-}
-.small{letter-spacing:3px;font-size:14px;color:#a58a58}
-.names{
- font-family:'Aref Ruqaa',serif;font-size:52px;
- color:#a88a50;margin:25px 0 10px;
-}
-.line{width:65px;height:1px;background:#b99c65;margin:20px auto}
-h2{font-weight:400;font-size:23px}
-p{font-size:19px;line-height:2}
-button,.map{
- display:inline-block;background:#a58a58;color:white;
- border:0;padding:12px 25px;text-decoration:none;
- font-family:'Amiri',serif;font-size:18px;
- cursor:pointer;margin:10px 5px;
-}
-#invitation{display:none}
-#countdown{
- display:flex;justify-content:center;gap:12px;
- margin:25px 0;direction:rtl;
-}
-.unit{font-size:15px}
-.unit strong{display:block;font-size:27px;color:#a58a58}
-#envelope{font-size:75px;margin:25px}
-.footer{font-size:15px;color:#9d895f;margin-top:30px}
+:root{--cream:#fbf5ed;--paper:#fffaf4;--rose:#d99b91;--rose2:#f0c9bd;--gold:#b88b55;--ink:#6d503d;--sage:#89917a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,sans-serif}
+section{min-height:100svh;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 25px;overflow:hidden;background:radial-gradient(ellipse at center,#fffaf5 0%,#f8eee4 72%,#f2e4d8 100%)}
+section:before{content:"";position:absolute;inset:13px;border:1px solid #c9a777;pointer-events:none}
+section:after{content:"";position:absolute;inset:20px;border:1px solid #e7cdb4;pointer-events:none}
+.content{position:relative;z-index:2;width:min(100%,520px)}
+.eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.script{font-family:"Great Vibes",cursive;color:#a97849;font-weight:400}
+.names{font-size:clamp(58px,14vw,86px);line-height:1.03;margin:17px 0}
+.amp{font:italic 30px "Cormorant Garamond",serif;color:var(--sage);margin:2px}
+h2{font:300 39px "Cormorant Garamond",serif;margin:18px 0;color:var(--ink)}
+p{font:400 21px/1.55 "Cormorant Garamond",serif;margin:12px 0}
+.arabic{font:700 clamp(23px,6vw,31px)/2.0 Amiri,serif;color:#916a43;direction:rtl;margin:18px auto;max-width:470px}
+.ref{font:12px Montserrat,sans-serif;letter-spacing:1px;color:#9b8062}
+.rule{width:65px;height:1px;background:var(--gold);margin:19px auto}
+.flower{position:absolute;z-index:1;font-size:clamp(40px,11vw,75px);opacity:.82;filter:drop-shadow(0 5px 5px #9a6b4b22)}
+.f1{top:16px;left:15px;transform:rotate(-20deg)}.f2{bottom:15px;right:12px;transform:rotate(18deg)}
+.f3{top:22px;right:18px;font-size:40px}.f4{bottom:20px;left:15px;font-size:43px}
+.petals{position:absolute;inset:0;pointer-events:none;color:#d99b91;opacity:.55;font-size:22px}
+.petals span{position:absolute}.petals span:nth-child(1){top:17%;left:12%}.petals span:nth-child(2){top:31%;right:10%;font-size:15px}.petals span:nth-child(3){bottom:25%;left:8%;font-size:17px}.petals span:nth-child(4){bottom:13%;right:20%;font-size:14px}
+button,.map{display:inline-block;border:1px solid var(--gold);background:#fff9f1;color:var(--ink);padding:14px 25px;text-decoration:none;font-size:9px;letter-spacing:2px;cursor:pointer;margin-top:18px;transition:.25s}
+button:hover,.map:hover{background:var(--gold);color:white}
+.hint{position:absolute;bottom:30px;left:0;right:0;font-size:8px;letter-spacing:3px;color:#a98a66;z-index:3}
+.hint b{display:block;font-size:19px;font-weight:300;margin-top:5px}
+.cover{background:radial-gradient(ellipse,#fffaf5,#f0e3d6)}
+.envelope-wrap{width:min(78vw,310px);height:205px;margin:35px auto 10px;position:relative;perspective:900px}
+.envelope{position:absolute;inset:0;background:#ead9c4;box-shadow:0 16px 32px #775b3a22;border:1px solid #c9a777}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0}
+.envelope:before{background:linear-gradient(145deg,transparent 49.5%,#d5bea0 50%,transparent 50.6%),linear-gradient(215deg,transparent 49.5%,#d5bea0 50%,transparent 50.6%)}
+.flap{position:absolute;inset:0;background:#dfcbb1;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .9s;z-index:4}
+.seal{position:absolute;z-index:5;top:49%;left:50%;transform:translate(-50%,-50%);width:57px;height:57px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c79b71,#96663e);border:2px solid #e6c69e;color:#fff4e5;display:grid;place-items:center;font:29px "Great Vibes",cursive;box-shadow:0 3px 12px #79553244;transition:.5s}
+.letter{position:absolute;z-index:2;left:8%;width:84%;height:155px;bottom:5px;background:#fffaf4;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1s .25s;padding:12px}
+.letter .mini{font:25px "Great Vibes",cursive;color:var(--gold)}
+.opened .flap{transform:rotateX(180deg)}.opened .seal{opacity:0}.opened .letter{transform:translateY(-110px)}
+.countdown{display:flex;justify-content:center;gap:15px;margin:28px auto}
+.unit{min-width:55px}.unit strong{display:block;font:34px "Cormorant Garamond",serif;color:var(--gold)}.unit small{font-size:8px;letter-spacing:1px;color:var(--sage)}
+.venue{font:34px/1.25 "Cormorant Garamond",serif;margin:23px 0}
+.final-script{font:clamp(54px,13vw,78px) "Great Vibes",cursive;color:#a97849;margin:22px 0}
+@media(max-width:360px){.countdown{gap:8px}.unit{min-width:48px}.arabic{font-size:22px}}
 </style>
 </head>
 <body>
-
-<section class="page" id="cover">
- <div class="card">
-  <div class="small">بسم الله الرحمن الرحيم</div>
-  <div class="line"></div>
-  <p>بكل الحب والسعادة</p>
-  <p>نتشرف بدعوتكم لحضور حفل زفاف</p>
-  <div id="envelope">✉️</div>
-  <div class="names">محمد & علاء</div>
-  <div class="line"></div>
-  <p>حضوركم يسعدنا ويكمل فرحتنا</p>
-  <button onclick="openInvitation()">افتح دعوة الفرح</button>
+<section class="cover">
+ <div class="flower f1">🌸</div><div class="flower f2">🌹</div><div class="flower f3">✿</div><div class="flower f4">❀</div>
+ <div class="content">
+  <div class="eyebrow">A little love, a lifetime together</div>
+  <div style="font:28px 'Great Vibes',cursive;color:#b88b55;margin:17px">A special invitation</div>
+  <div class="envelope-wrap" id="env">
+   <div class="envelope"></div>
+   <div class="letter"><span class="mini">Mohamed & Alaa</span><span class="eyebrow" style="font-size:7px;margin-top:7px">Wedding Invitation</span></div>
+   <div class="flap"></div><div class="seal">M<span style="font:15px Amiri">♥</span>A</div>
+  </div>
+  <button id="openBtn" onclick="openInvite()">OPEN INVITATION</button>
+  <div class="hint">TAP TO OPEN <b>⌄</b></div>
  </div>
 </section>
 
-<section class="page" id="invitation">
- <div class="card">
-  <div class="small">دعوة زفاف</div>
-  <div class="names">محمد & علاء</div>
-  <div class="line"></div>
-  <h2>ليلة من العمر ننتظر مشاركتكم فيها</h2>
-  <p>الأحد 27 ديسمبر 2026</p>
-  <p>الساعة السابعة مساءً</p>
-  <div class="line"></div>
-  <p>مكان الحفل</p>
-  <h2>كمبنسكي</h2>
-  <p>ترعة الإسماعيلية – شبرا الخيمة</p>
-  <div class="line"></div>
-  <p>متبقي على أجمل ليلة</p>
-  <div id="countdown">
-   <div class="unit"><strong id="days">0</strong>يوم</div>
-   <div class="unit"><strong id="hours">0</strong>ساعة</div>
-   <div class="unit"><strong id="minutes">0</strong>دقيقة</div>
-   <div class="unit"><strong id="seconds">0</strong>ثانية</div>
+<section>
+ <div class="flower f1">🌷</div><div class="flower f2">🌹</div><div class="flower f3">✿</div><div class="flower f4">❀</div>
+ <div class="petals"><span>✿</span><span>❀</span><span>✧</span><span>✿</span></div>
+ <div class="content">
+  <div class="eyebrow">In the name of Allah, the Most Gracious, the Most Merciful</div>
+  <div class="rule"></div>
+  <div class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</div>
+  <div class="ref">سورة الروم — الآية ٢١</div>
+  <div class="rule"></div>
+  <div class="eyebrow">Two hearts, one beautiful beginning</div>
+  <div class="names script">Mohamed <span class="amp">&</span> Alaa</div>
+  <p style="font-size:19px">Together with our families,<br>we invite you to celebrate our love.</p>
+  <div class="hint">SWIPE UP <b>⌃</b></div>
+ </div>
+</section>
+
+<section>
+ <div class="flower f1">🌸</div><div class="flower f2">🌹</div><div class="flower f4">❀</div>
+ <div class="content">
+  <div class="eyebrow">Save the date</div><div class="rule"></div>
+  <h2>The Wedding Day</h2>
+  <div class="date" style="font:34px/1.4 'Cormorant Garamond',serif;margin:22px">Sunday<br>December 27, 2026</div>
+  <div class="eyebrow">7:00 PM</div><div class="rule"></div>
+  <p>A day filled with love,<br>joy and unforgettable memories.</p>
+  <div class="countdown">
+   <div class="unit"><strong id="days">00</strong><small>DAYS</small></div>
+   <div class="unit"><strong id="hours">00</strong><small>HOURS</small></div>
+   <div class="unit"><strong id="minutes">00</strong><small>MINUTES</small></div>
+   <div class="unit"><strong id="seconds">00</strong><small>SECONDS</small></div>
   </div>
-  <a class="map" target="_blank"
-  href="https://www.google.com/maps/search/?api=1&query=Kempinski+Shubra+El+Kheima+Egypt">
-  موقع الحفل على الخريطة
-  </a>
-  <div class="footer">في انتظاركم لنشارك معاً أجمل لحظات العمر ♥</div>
+  <div class="hint">SWIPE UP <b>⌃</b></div>
+ </div>
+</section>
+
+<section>
+ <div class="flower f1">🌹</div><div class="flower f2">🌸</div><div class="flower f3">✿</div><div class="flower f4">❀</div>
+ <div class="content">
+  <div class="eyebrow">A place to celebrate</div><div class="rule"></div>
+  <h2>Celebrate with us</h2>
+  <div class="venue">Kempinski<br>Concert Hall</div>
+  <p>We look forward to sharing<br>this beautiful evening with you.</p>
+  <a class="map" target="_blank" rel="noopener" href="https://maps.app.goo.gl/BgTG7Nxwwg5AZc7j8?g_st=ac">VIEW LOCATION ↗</a>
+  <div class="hint">SWIPE UP <b>⌃</b></div>
+ </div>
+</section>
+
+<section>
+ <div class="flower f1">🌷</div><div class="flower f2">🌹</div><div class="flower f3">✿</div><div class="flower f4">❀</div>
+ <div class="content">
+  <div class="eyebrow">Our forever starts here</div>
+  <div class="final-script">Mohamed & Alaa</div>
+  <div class="rule"></div>
+  <p>May our days be filled with love,<br>laughter and endless blessings.</p>
+  <div style="font-size:37px;color:#b88b55;margin:25px">♡</div>
+  <h2 style="font-size:30px">With Love</h2>
+  <p style="font-size:17px;color:#89917a">We can't wait to see you!</p>
  </div>
 </section>
 
 <script>
-function openInvitation(){
- document.getElementById('cover').style.display='none';
- document.getElementById('invitation').style.display='flex';
+function openInvite(){
+ const env=document.getElementById('env');
+ env.classList.add('opened');
+ document.getElementById('openBtn').textContent='OPENED WITH LOVE';
+ setTimeout(()=>document.querySelectorAll('section')[1].scrollIntoView({behavior:'smooth'}),1250);
 }
-function updateCountdown(){
- const target=new Date('2026-12-27T19:00:00+02:00').getTime();
- const now=Date.now();
- let diff=target-now;
- if(diff<0)diff=0;
- document.getElementById('days').textContent=Math.floor(diff/86400000);
- document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
- document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
- document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+function countdown(){
+ const end=new Date('2026-12-27T19:00:00+02:00').getTime();
+ let d=end-Date.now();
+ if(d<0)d=0;
+ const v={days:Math.floor(d/86400000),hours:Math.floor(d%86400000/3600000),minutes:Math.floor(d%3600000/60000),seconds:Math.floor(d%60000/1000)};
+ Object.keys(v).forEach(k=>document.getElementById(k).textContent=String(v[k]).padStart(2,'0'));
 }
-updateCountdown();
-setInterval(updateCountdown,1000);
+countdown();setInterval(countdown,1000);
 </script>
-</body>
-</html>
+</body></html>
