@@ -1,186 +1,416 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8eadb">
-<title>دعوة زفاف محمد وآلاء</title>
+<meta name="theme-color" content="#100b0d">
+<title>محمد والاء | ليلة العمر</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --cream:#fff8ef; --paper:#fffaf3; --blush:#e9a0a0; --rose:#c66d73;
-  --gold:#bd8740; --gold2:#e5c58b; --ink:#60351f; --soft:#9c6848;
+  --gold:#d9b875;
+  --gold2:#f5e2b1;
+  --wine:#7e1834;
+  --bg:#100b0d;
+  --cream:#f5e8d1;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
-body{margin:0;background:#f5e6d6;color:var(--ink);font-family:"Tajawal",sans-serif;overflow-x:hidden}
-.screen{
- min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;
- padding:28px 18px;scroll-snap-align:start;overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.95),transparent 52%),
- radial-gradient(ellipse at 8% 90%,rgba(228,157,148,.22),transparent 35%),
- radial-gradient(ellipse at 95% 8%,rgba(220,174,112,.24),transparent 34%),
- linear-gradient(145deg,#fff9f0,#f6e4d1 55%,#fff8ee);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Cairo',sans-serif;
+  overflow:hidden;
 }
-.screen:before{content:"";position:absolute;inset:12px;border:1px solid rgba(189,135,64,.58);border-radius:190px 190px 28px 28px;pointer-events:none}
-.screen:after{content:"✦";position:absolute;top:25px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:22px;text-shadow:0 0 12px #e6c58d}
-.frame{
- width:min(100%,510px);min-height:min(88svh,850px);position:relative;z-index:1;
- border:1px solid var(--gold);outline:1px solid rgba(189,135,64,.38);outline-offset:6px;
- border-radius:190px 190px 24px 24px;background:linear-gradient(160deg,rgba(255,252,246,.96),rgba(255,242,226,.94));
- box-shadow:0 18px 55px rgba(116,69,35,.16),inset 0 0 35px rgba(222,183,127,.12);
- padding:clamp(32px,7vw,62px) clamp(22px,6vw,48px) 30px;text-align:center;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
+button{font-family:inherit;cursor:pointer}
+#app{min-height:100dvh;position:relative;overflow:hidden}
+.page{
+  display:none;
+  min-height:100dvh;
+  padding:35px 22px 95px;
+  position:absolute;
+  inset:0;
+  overflow-y:auto;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+  radial-gradient(ellipse at 50% 45%,#39202a 0%,#1b1015 48%,#100b0d 100%);
 }
-.ornament{color:var(--gold);font-size:25px;letter-spacing:8px;margin:8px 0 16px}
-.kicker{font-size:13px;letter-spacing:2px;color:#9c7048;margin:0 0 12px}
-h1,h2,.script{font-family:"Aref Ruqaa Ink","Amiri",serif;font-weight:700}
-h1{font-size:clamp(48px,12vw,78px);line-height:1.25;margin:8px 0;color:#a86628;text-shadow:0 2px 0 #fff1d8,0 5px 16px #d8b27a55}
-h2{font-size:clamp(34px,8vw,52px);line-height:1.35;color:#a96b32;margin:6px 0 14px}
-p{font-size:18px;line-height:1.9;margin:8px 0;color:#68442e}
-.small{font-size:15px;color:#946b4b}
-.rule{width:68%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto;position:relative}
-.rule:after{content:"❧";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff7eb;color:var(--gold);padding:0 12px;font-size:22px}
-.floral{position:absolute;z-index:0;font-size:clamp(58px,13vw,100px);line-height:1;filter:drop-shadow(0 8px 8px #92532b22);opacity:.9;pointer-events:none}
-.f1{top:2%;right:-12px;transform:rotate(-22deg)} .f2{bottom:2%;left:-15px;transform:rotate(18deg)}
-.f3{top:9%;left:-22px;transform:rotate(20deg);font-size:65px}.f4{bottom:9%;right:-20px;transform:rotate(-18deg);font-size:68px}
-.leaf{position:absolute;color:#77845b;font-size:35px;opacity:.65}
-.l1{top:17%;right:8%}.l2{bottom:17%;left:7%}
+.page.active{display:flex;animation:appear .8s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.page:before{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid #b99558;
+ opacity:.55;
+ pointer-events:none;
+}
+.page:after{
+ content:"✦";
+ position:absolute;
+ top:22px;
+ left:50%;
+ transform:translateX(-50%);
+ color:var(--gold);
+ font-size:22px;
+}
+.content{width:100%;max-width:520px;position:relative;z-index:2}
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:3px;
+ font-size:11px;
+ margin-bottom:22px;
+}
+.gold{color:var(--gold)}
+.flower{
+ color:#9b3450;
+ font-size:35px;
+ margin:15px 0;
+ text-shadow:0 0 25px #9b345066;
+}
+.ornament{color:var(--gold);font-size:23px;margin:18px 0}
+h1,h2{font-family:'Amiri',serif;font-weight:400}
+h1{font-size:43px;line-height:1.5}
+h2{font-size:32px}
+p{line-height:2.1}
+.small{font-size:13px;color:#d6c5ad}
 .btn{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;
- border:1px solid #b98239;border-radius:40px;padding:13px 28px;color:#fff9ed;
- background:linear-gradient(135deg,#d7ad68,#9e6126 55%,#d8ad69);
- box-shadow:0 5px 0 #80501f,0 12px 24px #8c542b33,inset 0 1px 2px #fff8d9;
- font:700 18px "Tajawal",sans-serif;transition:.25s;margin-top:16px
+ background:linear-gradient(135deg,#f4dfae,#bd9654,#e7ca8b);
+ color:#261710;
+ border:0;
+ border-radius:30px;
+ padding:12px 29px;
+ font-weight:700;
+ box-shadow:0 5px 25px #d9b87533;
+ transition:.3s;
 }
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #80501f}
-.outline-btn{background:#fff8ed;color:#8c5a2e;box-shadow:0 5px 0 #d9bd91,0 10px 20px #8c542b18}
-.envelope-wrap{width:min(82vw,350px);height:235px;position:relative;margin:24px auto 16px;perspective:900px}
-.envelope{position:absolute;inset:20px 0 0;background:linear-gradient(145deg,#fff7e9,#ead2b5);border:1px solid #c99b5b;border-radius:8px;box-shadow:0 18px 28px #75411f2c;overflow:visible}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(33deg,transparent 49.5%,#d5b27e 50%,transparent 50.6%),linear-gradient(-33deg,transparent 49.5%,#d5b27e 50%,transparent 50.6%);opacity:.7}
-.flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(145deg,#fff8eb,#e8cfad);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease;z-index:3;border-top:1px solid #c99b5b}
-.seal{position:absolute;z-index:4;top:43%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff1d5;font:27px Georgia,serif;background:radial-gradient(circle at 35% 25%,#e6c17c,#9c5b25 65%,#713b1c);border:3px double #f2d59c;box-shadow:0 4px 10px #6d391f55}
-.envelope.open .flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .seal{opacity:0;transition:.3s}
-.tap{font-size:14px;color:#986b43;margin-top:12px}
-.verse{font-family:"Amiri",serif;font-size:clamp(22px,5.5vw,30px);line-height:2.05;color:#623d27}
-.date{font-family:"Amiri",serif;font-size:clamp(27px,7vw,38px);font-weight:700;color:#784b2c}
-.time{font-size:22px;color:#9b632f;font-weight:700}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin:20px 0}
-.count{border:1px solid #c99a58;border-radius:14px;padding:12px 4px;background:linear-gradient(#fffdf8,#f8e8d4);box-shadow:inset 0 0 0 3px #fff8ed,0 5px 12px #8d5b2c14}
-.count b{display:block;font:700 clamp(24px,6vw,34px) "Amiri",serif;color:#8d572b}
-.count span{font-size:12px;color:#936d4b}
-.pin{font-size:38px;color:#b47a36;margin:8px}
-.venue-name{font:700 clamp(29px,7vw,39px) "Amiri",serif;color:#754727;line-height:1.5}
-.footer-note{font-size:14px;color:#a17b59;margin-top:18px}
-.swipe{margin-top:18px;color:#946b43;font-size:14px;letter-spacing:1px}
-.swipe span{display:block;font-size:26px;line-height:1.1;animation:bob 1.5s infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-@media(max-height:700px){.frame{min-height:94svh;padding-top:30px;padding-bottom:22px}.screen{padding:18px 14px}.envelope-wrap{height:190px;margin:12px auto}.floral{font-size:55px}}
+.btn:active{transform:scale(.96)}
+.btn-outline{
+ background:transparent;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ border-radius:30px;
+ padding:10px 24px;
+}
+.nav{
+ position:fixed;
+ bottom:15px;
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ gap:9px;
+ z-index:20;
+ align-items:center;
+ background:#170f13dd;
+ border:1px solid #b9955855;
+ padding:9px 13px;
+ border-radius:30px;
+ backdrop-filter:blur(10px);
+}
+.dot{
+ width:8px;height:8px;border-radius:50%;
+ border:0;background:#6d5550;
+}
+.dot.active{background:var(--gold);width:22px;border-radius:10px}
+.nav button.arrow{
+ background:transparent;color:var(--gold);
+ border:0;font-size:20px;padding:0 7px;
+}
+.corner{
+ position:absolute;
+ width:100px;height:100px;
+ border-color:var(--gold);
+ opacity:.6;
+ pointer-events:none;
+}
+.tl{top:17px;left:17px;border-top:1px solid;border-left:1px solid}
+.tr{top:17px;right:17px;border-top:1px solid;border-right:1px solid}
+.bl{bottom:17px;left:17px;border-bottom:1px solid;border-left:1px solid}
+.br{bottom:17px;right:17px;border-bottom:1px solid;border-right:1px solid}
+
+/* الصفحة الأولى */
+.envelope{
+ width:min(310px,85vw);
+ height:205px;
+ margin:35px auto;
+ position:relative;
+ background:linear-gradient(145deg,#e8d5b5,#a98252);
+ border-radius:5px;
+ box-shadow:0 20px 55px #0009;
+ display:flex;align-items:center;justify-content:center;
+}
+.envelope:before{
+ content:"";
+ position:absolute;inset:0;
+ background:linear-gradient(145deg,transparent 49%,#b99466 50%,#d5bb92 100%);
+ clip-path:polygon(0 0,100% 0,50% 57%);
+}
+.envelope:after{
+ content:"";
+ position:absolute;inset:0;
+ background:linear-gradient(35deg,#b58d5e,#ead7b8);
+ clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);
+ opacity:.75;
+}
+.seal{
+ position:relative;z-index:3;
+ width:65px;height:65px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#a83c51,#641126 65%,#340916);
+ border:2px solid #e6c78a;
+ display:grid;place-items:center;
+ font-size:27px;color:#f4d89e;
+ box-shadow:0 5px 15px #0006;
+}
+.invite-label{
+ position:absolute;z-index:4;top:-20px;
+ color:var(--gold2);font-family:'Amiri';
+ font-size:19px;letter-spacing:2px;
+}
+.cover-title{font-size:18px;color:var(--gold2)}
+
+/* الصفحة الثانية */
+.names{
+ font-family:'Amiri',serif;
+ font-size:57px;
+ color:var(--gold2);
+ line-height:1.8;
+ text-shadow:0 0 28px #d9b87544;
+}
+.heart{color:#a72d4b;font-size:28px}
+.stage{
+ border-top:1px solid #b9955866;
+ border-bottom:1px solid #b9955866;
+ padding:22px 0;
+ margin:25px 0;
+}
+
+/* القرآن */
+.verse{
+ font-family:'Amiri',serif;
+ font-size:26px;
+ line-height:2.1;
+ color:#f3e5cb;
+ padding:20px 8px;
+}
+.surah{color:var(--gold);font-size:13px}
+
+/* العداد */
+.countdown{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin:30px 0;
+}
+.unit{
+ border:1px solid #b9955877;
+ background:linear-gradient(145deg,#291820,#160e12);
+ padding:17px 4px;
+ border-radius:12px;
+}
+.unit strong{
+ display:block;
+ font-family:'Amiri';
+ font-size:32px;color:var(--gold2);
+}
+.unit span{font-size:11px;color:#d8c5a4}
+.date-box{
+ border:1px solid #b9955877;
+ border-radius:14px;
+ padding:15px;
+ margin:18px 0;
+}
+
+/* المكان */
+.location-card{
+ border:1px solid #b9955877;
+ background:#24161c;
+ border-radius:15px;
+ padding:23px 15px;
+ margin:20px 0;
+}
+.location-icon{font-size:38px;color:var(--gold)}
+.location-name{font-family:'Amiri';font-size:26px;color:var(--gold2)}
+.footer-note{font-size:12px;color:#bca78e;margin-top:20px}
 </style>
 </head>
+
 <body>
+<div id="app">
 
-<section class="screen" id="cover">
- <span class="floral f1">🌹</span><span class="floral f2">🌸</span><span class="floral f3">🤍</span><span class="floral f4">🌹</span>
- <span class="leaf l1">❧</span><span class="leaf l2">❧</span>
- <main class="frame">
-  <div class="kicker">بِسْمِ اللَّهِ نَبْدَأُ حِكَايَةً جَدِيدَة</div>
-  <div class="ornament">❦ ✧ ❦</div>
-  <h2>دعوة زفاف</h2>
-  <div class="envelope-wrap">
-   <div class="envelope" id="envelope"><div class="flap"></div><div class="seal">M ♡ A</div></div>
+<!-- الصفحة 1: الظرف -->
+<section class="page active" id="p1">
+ <div class="corner tl"></div><div class="corner tr"></div>
+ <div class="corner bl"></div><div class="corner br"></div>
+ <div class="content">
+  <div class="eyebrow">A NIGHT TO REMEMBER</div>
+  <div class="flower">❀</div>
+  <p class="cover-title">دعوة لحضور ليلة العمر</p>
+  <div class="envelope">
+   <div class="invite-label">بكل الحب والفرح</div>
+   <div class="seal">♥</div>
   </div>
-  <h1>محمد &amp; آلاء</h1>
-  <p>يسعدنا دعوتكم لمشاركتنا فرحة العمر</p>
-  <button class="btn" id="openBtn" onclick="openInvite()">افتح الدعوة <span>♡</span></button>
-  <div class="tap">اضغط لفتح الدعوة</div>
-  <div class="ornament">✧ ❧ ✧</div>
- </main>
+  <div class="ornament">✧ ─── ❦ ─── ✧</div>
+  <p class="small">يسعدنا دعوتكم لمشاركتنا أجمل لحظات العمر</p>
+  <br>
+  <button class="btn" onclick="go(2)">افتح دعوتك ♥</button>
+ </div>
 </section>
 
-<section class="screen" id="names">
- <span class="floral f1">🌸</span><span class="floral f2">🌹</span><span class="floral f3">🤍</span><span class="floral f4">🌷</span>
- <main class="frame">
-  <div class="kicker">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="ornament">❦ ✧ ❦</div>
-  <p class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾</p>
-  <div class="rule"></div><p class="small">سورة الروم – الآية ٢١</p>
-  <p>بكل الحب والفرح، نتشرف بدعوتكم</p>
-  <h1>محمد &amp; آلاء</h1>
-  <p>لنشارككم أجمل لحظات العمر،<br>ونبدأ معًا حكايةً عنوانها المودة والرحمة.</p>
-  <div class="swipe">اسحب لأعلى <span>⌃</span></div>
- </main>
-</section>
-
-<section class="screen" id="date">
- <span class="floral f1">🌹</span><span class="floral f2">🌸</span><span class="floral f3">🤍</span><span class="floral f4">🌹</span>
- <main class="frame">
-  <div class="kicker">احفظوا هذا اليوم</div><div class="ornament">❦ ✧ ❦</div>
-  <h2>ليلة العمر</h2>
-  <div class="date">الأحد<br>٢٧ ديسمبر ٢٠٢٦</div>
-  <div class="rule"></div><div class="time">◷ الساعة السابعة مساءً</div>
-  <p>ليلة ننتظرها بكل شوق،<br>وتكتمل فرحتنا بوجودكم معنا.</p>
-  <div class="countdown" aria-label="الوقت المتبقي">
-   <div class="count"><b id="days">--</b><span>يوم</span></div>
-   <div class="count"><b id="hours">--</b><span>ساعة</span></div>
-   <div class="count"><b id="minutes">--</b><span>دقيقة</span></div>
-   <div class="count"><b id="seconds">--</b><span>ثانية</span></div>
+<!-- الصفحة 2: الأسماء -->
+<section class="page" id="p2">
+ <div class="content">
+  <div class="eyebrow">THE BEGINNING OF FOREVER</div>
+  <div class="flower">🌹</div>
+  <p>بكل الحب والسعادة ندعوكم لمشاركتنا</p>
+  <div class="stage">
+   <div class="names">محمد</div>
+   <div class="heart">♥</div>
+   <div class="names">الاء</div>
   </div>
-  <div class="swipe">اسحب لأعلى <span>⌃</span></div>
- </main>
+  <h2 class="gold">ليلة زفافنا</h2>
+  <div class="ornament">✦ ❦ ✦</div>
+  <p class="small">حضوركم يكمل فرحتنا ويجعل ليلتنا أجمل</p>
+  <br>
+  <button class="btn" onclick="go(3)">تابع الدعوة</button>
+ </div>
 </section>
 
-<section class="screen" id="venue">
- <span class="floral f1">🌸</span><span class="floral f2">🌹</span><span class="floral f3">🤍</span><span class="floral f4">🌷</span>
- <main class="frame">
-  <div class="kicker">يسعدنا وجودكم معنا</div><div class="ornament">❦ ✧ ❦</div>
-  <h2>مكان الاحتفال</h2><div class="pin">♧</div>
-  <div class="venue-name">قاعة كيمبينسكي<br>كونسرت هول</div>
-  <p>في انتظاركم لنحتفل معًا<br>بليلة من أجمل ليالي العمر.</p>
-  <a class="btn outline-btn" href="https://maps.app.goo.gl/BgTG7Nxwwg5AZc7j8?g_st=ac" target="_blank" rel="noopener">اعرف مكان القاعة <span>⌖</span></a>
-  <div class="swipe">اسحب لأعلى <span>⌃</span></div>
- </main>
+<!-- الصفحة 3: القرآن -->
+<section class="page" id="p3">
+ <div class="content">
+  <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="flower">۞</div>
+  <h2 class="gold">ومن آياته</h2>
+  <div class="ornament">❦</div>
+  <div class="verse">
+   ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾
+  </div>
+  <div class="surah">سورة الروم – الآية ٢١</div>
+  <div class="ornament">✧ ───── ✧</div>
+  <p class="small">اللهم بارك لهما وبارك عليهما واجمع بينهما في خير</p>
+  <br>
+  <button class="btn" onclick="go(4)">إلى ليلة العمر</button>
+ </div>
 </section>
 
-<section class="screen" id="closing">
- <span class="floral f1">🌹</span><span class="floral f2">🌸</span><span class="floral f3">🤍</span><span class="floral f4">🌷</span>
- <main class="frame">
-  <div class="kicker">وتبدأ حكايتنا إلى الأبد</div><div class="ornament">❦ ✧ ❦</div>
-  <h1>محمد &amp; آلاء</h1>
-  <div class="rule"></div>
-  <p>اللهم اجعل أيامنا مودةً ورحمة،<br>واملأ حياتنا حبًا وسعادةً وبركة.</p>
-  <div style="font-size:58px;color:#bd8740;margin:12px 0">♡</div>
-  <h2>بكل الحب</h2>
-  <p>وجودكم يسعدنا ويكمل فرحتنا،<br>ونتمنى أن نراكم تشاركونا أجمل يوم.</p>
+<!-- الصفحة 4: العداد -->
+<section class="page" id="p4">
+ <div class="content">
+  <div class="eyebrow">COUNTDOWN TO OUR WEDDING</div>
+  <div class="flower">♥</div>
+  <h2 class="gold">باقي على فرحتنا</h2>
   <div class="ornament">✧ ❦ ✧</div>
-  <div class="footer-note">بكل الحب… محمد وآلاء</div>
- </main>
+  <div class="countdown">
+   <div class="unit"><strong id="days">00</strong><span>يوم</span></div>
+   <div class="unit"><strong id="hours">00</strong><span>ساعة</span></div>
+   <div class="unit"><strong id="minutes">00</strong><span>دقيقة</span></div>
+   <div class="unit"><strong id="seconds">00</strong><span>ثانية</span></div>
+  </div>
+  <div class="date-box">
+   <h2 class="gold">27 ديسمبر 2026</h2>
+   <p>الأحد • الساعة السابعة مساءً</p>
+  </div>
+  <p class="small">كل ثانية تقربنا من أجمل بداية</p>
+  <br>
+  <button class="btn" onclick="go(5)">اكتشف مكان الفرح</button>
+ </div>
 </section>
+
+<!-- الصفحة 5: المكان -->
+<section class="page" id="p5">
+ <div class="content">
+  <div class="eyebrow">WE ARE WAITING FOR YOU</div>
+  <div class="flower">🌹</div>
+  <h2 class="gold">موعدنا مع السعادة</h2>
+  <div class="location-card">
+   <div class="location-icon">⌖</div>
+   <div class="location-name">Kempinski Concert Hall</div>
+   <p>قاعة كيمبينسكي</p>
+   <div class="ornament">✧ ❦ ✧</div>
+   <h2 class="gold">الأحد 27 ديسمبر</h2>
+   <p>الساعة 7:00 مساءً</p>
+  </div>
+  <a href="https://maps.app.goo.gl/BgTG7Nxwwg5AZc7j8?g_st=ac"
+     target="_blank" rel="noopener"
+     style="text-decoration:none">
+   <button class="btn">افتح موقع القاعة على الخريطة 📍</button>
+  </a>
+  <div class="ornament">❦</div>
+  <h2 class="gold">وجودكم شرف لنا</h2>
+  <p class="small">ننتظركم لنحتفل معًا بأجمل ليلة</p>
+  <div class="names" style="font-size:35px">محمد ♥ الاء</div>
+  <p class="footer-note">بكل الحب .. في انتظاركم</p>
+  <br>
+  <button class="btn-outline" onclick="go(1)">إعادة مشاهدة الدعوة ↻</button>
+ </div>
+</section>
+
+<!-- شريط التنقل -->
+<div class="nav">
+ <button class="arrow" onclick="go(current-1)">‹</button>
+ <button class="dot active" onclick="go(1)"></button>
+ <button class="dot" onclick="go(2)"></button>
+ <button class="dot" onclick="go(3)"></button>
+ <button class="dot" onclick="go(4)"></button>
+ <button class="dot" onclick="go(5)"></button>
+ <button class="arrow" onclick="go(current+1)">›</button>
+</div>
+
+</div>
 
 <script>
-function openInvite(){
- const env=document.getElementById('envelope');
- env.classList.add('open');
- document.getElementById('openBtn').textContent='الدعوة اتفتحت ♥';
- setTimeout(()=>document.getElementById('names').scrollIntoView({behavior:'smooth'}),650);
+let current=1;
+
+function go(n){
+ if(n<1)n=1;
+ if(n>5)n=5;
+
+ document.querySelectorAll('.page').forEach(p=>{
+   p.classList.remove('active');
+ });
+ document.getElementById('p'+n).classList.add('active');
+
+ document.querySelectorAll('.dot').forEach((d,i)=>{
+   d.classList.toggle('active',i===n-1);
+ });
+
+ current=n;
 }
+
 const weddingDate=new Date('2026-12-27T19:00:00+02:00').getTime();
+
 function updateCountdown(){
- let diff=weddingDate-Date.now();
- if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');return;}
- const d=Math.floor(diff/86400000);
- const h=Math.floor((diff%86400000)/3600000);
- const m=Math.floor((diff%3600000)/60000);
- const s=Math.floor((diff%60000)/1000);
- document.getElementById('days').textContent=String(d).padStart(2,'0');
+ const now=Date.now();
+ let distance=weddingDate-now;
+
+ if(distance<=0){
+  ['days','hours','minutes','seconds'].forEach(id=>{
+   document.getElementById(id).textContent='00';
+  });
+  return;
+ }
+
+ const d=Math.floor(distance/(1000*60*60*24));
+ const h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+ const m=Math.floor((distance%(1000*60*60))/(1000*60));
+ const s=Math.floor((distance%(1000*60))/1000);
+
+ document.getElementById('days').textContent=d;
  document.getElementById('hours').textContent=String(h).padStart(2,'0');
  document.getElementById('minutes').textContent=String(m).padStart(2,'0');
  document.getElementById('seconds').textContent=String(s).padStart(2,'0');
 }
-updateCountdown();setInterval(updateCountdown,1000);
+
+updateCountdown();
+setInterval(updateCountdown,1000);
 </script>
 </body>
 </html>
